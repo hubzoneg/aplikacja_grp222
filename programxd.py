@@ -1,3 +1,5 @@
+
+%%writefile app.py
 import streamlit as st
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
@@ -132,8 +134,8 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
         ax.plot([ox, ox + 0.55], [oy + 0.275, oy + 0.275], color=KOLOR_LUKRU, linewidth=1.3)
 
 
-def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, x_srodek=-2.6, y_baza=-4.2):
-    """Rysuje Mikołaja w zielonym stroju, z pasem i workiem oraz regulowaną liczbą prezentów."""
+def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y_baza=-4.2):
+    """Rysuje Mikołaja w zielonym stroju, z pasem, workiem oraz opcjonalnym gnatem (Easter Egg)."""
     szer_brzucha = 4.2 if CZY_GRUBSZY else 2.9
     wys_brzucha = 3.1 if CZY_GRUBSZY else 2.6
 
@@ -174,6 +176,8 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, x_srodek=-2.6, y_baza=-4.2
 
     # Ręce
     odchylenie_x = 0.40 if CZY_GRUBSZY else 0.0
+    
+    # Lewa ręka (z perspektywy widza po lewej)
     ax.add_patch(patches.Polygon(
         [
             [x_srodek - 1.20 - odchylenie_x, y_baza + 3.75],
@@ -185,6 +189,7 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, x_srodek=-2.6, y_baza=-4.2
     ))
     ax.add_patch(patches.Circle((x_srodek - 2.38 - odchylenie_x, y_baza + 2.38), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
 
+    # Prawa ręka (z perspektywy widza po prawej)
     ax.add_patch(patches.Polygon(
         [
             [x_srodek + 1.20 + odchylenie_x, y_baza + 3.75],
@@ -194,7 +199,28 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, x_srodek=-2.6, y_baza=-4.2
         ],
         closed=True, facecolor=KOLOR_STROJU, edgecolor="#0E3B1E", linewidth=1.5
     ))
-    ax.add_patch(patches.Circle((x_srodek + 2.38 + odchylenie_x, y_baza + 2.48), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
+    
+    reka_prawa_x = x_srodek + 2.38 + odchylenie_x
+    reka_prawa_y = y_baza + 2.48
+    ax.add_patch(patches.Circle((reka_prawa_x, reka_prawa_y), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
+
+    # --- EASTER EGG: GNAT (Pistolet w prawej dłoni) ---
+    if ma_gnata:
+        # Lufa pistoletu skierowana lekko w prawo/skos
+        ax.add_patch(patches.Rectangle(
+            (reka_prawa_x + 0.1, reka_prawa_y - 0.1), 0.7, 0.22,
+            angle=10, facecolor="#2B2E33", edgecolor="#111314", linewidth=1
+        ))
+        # Uchwyt (rękojeść)
+        ax.add_patch(patches.Rectangle(
+            (reka_prawa_x, reka_prawa_y - 0.4), 0.22, 0.45,
+            angle=-15, facecolor="#1C1E21", edgecolor="#111314", linewidth=1
+        ))
+        # Kabłąk spustu
+        ax.add_patch(patches.Circle(
+            (reka_prawa_x + 0.18, reka_prawa_y - 0.2),
+            0.09, facecolor="none", edgecolor="#2B2E33", linewidth=1.5
+        ))
 
     # --- WOREK PREZENTÓW ---
     wx = x_srodek + 3.35
@@ -304,7 +330,7 @@ def rysuj_platki_sniegu(ax, liczba):
             ax.add_patch(patches.Circle((sx, sy), wielkosc * 0.65, facecolor="#FFFFFF", edgecolor="none", alpha=0.8))
 
 
-def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow, liczba_prezentow, dlugosc_brody):
+def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow, liczba_prezentow, dlugosc_brody, ma_gnata):
     """Tworzy figurę matplotlib z całą zimową sceną i zwraca obiekt fig."""
     fig, ax = plt.subplots(figsize=(10, 7))
 
@@ -316,7 +342,7 @@ def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow, liczba_pre
 
     rysuj_swiateczne_tlo(ax, kolor_nieba_gora, kolor_nieba_dol)
     rysuj_domek_z_ciastek(ax, x_domek=5.6, y_baza=-4.1)
-    rysuj_zielony_stroj_i_worek(ax, liczba_prezentow=liczba_prezentow, x_srodek=-2.8, y_baza=-4.2)
+    rysuj_zielony_stroj_i_worek(ax, liczba_prezentow=liczba_prezentow, ma_gnata=ma_gnata, x_srodek=-2.8, y_baza=-4.2)
     rysuj_glowe_brode_i_czapke(ax, dlugosc_brody=dlugosc_brody, x_srodek=-2.8, y_glowy=1.00)
     rysuj_platki_sniegu(ax, liczba=liczba_platkow)
 
@@ -332,11 +358,11 @@ def main():
     with st.sidebar:
         st.header("Personalizacja sceny")
         imie = st.text_input("Twoje imię", value="Przyjacielu")
-        
+
         st.subheader("Atrybuty Mikołaja")
         dlugosc_brody = st.slider("Długość brody", min_value=1.0, max_value=3.5, value=2.2, step=0.1)
         liczba_prezentow = st.slider("Liczba prezentów w worku", min_value=0, max_value=5, value=2, step=1)
-        
+
         st.subheader("Otoczenie")
         liczba_platkow = st.slider("Liczba płatków śniegu", min_value=0, max_value=250, value=90, step=10)
 
@@ -355,19 +381,22 @@ def main():
             kolor_gora = st.color_picker("Kolor górnego nieba", value="#0B1D3A")
             kolor_dol = st.color_picker("Kolor dolnego nieba", value="#1B3B6F")
 
+        # --- EASTER EGG --- 
+        st.subheader("Sekrety")
+        ma_gnata = st.checkbox("Daj Mikołajowi gnata (Easter Egg) 🔫", value=False)
+
     # --- SPERSONALIZOWANE ŻYCZENIA ---
     czyste_imie = imie.strip() if imie.strip() else "Przyjacielu"
     st.success(
-        f"✨ Wesołych Świąt, **{czyste_imie}**! Niech ten świąteczny czas będzie pełen ciepła, "
+        f"✨ Wesołych Śtyw, **{czyste_imie}**! Niech ten świąteczny czas będzie pełen ciepła, "
         f"słodkości jak z piernikowego domku i worka pełnego dobrych niespodzianek!"
     )
 
     # --- RYSUNEK MATPLOTLIB ---
-    fig = zbuduj_rysunek(kolor_gora, kolor_dol, liczba_platkow, liczba_prezentow, dlugosc_brody)
+    fig = zbuduj_rysunek(kolor_gora, kolor_dol, liczba_platkow, liczba_prezentow, dlugosc_brody, ma_gnata)
     st.pyplot(fig)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     main()
-
