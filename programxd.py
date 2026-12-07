@@ -175,7 +175,7 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y
 
     # Ręce
     odchylenie_x = 0.40 if CZY_GRUBSZY else 0.0
-    
+
     # Lewa ręka (z perspektywy widza po lewej)
     ax.add_patch(patches.Polygon(
         [
@@ -198,7 +198,7 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y
         ],
         closed=True, facecolor=KOLOR_STROJU, edgecolor="#0E3B1E", linewidth=1.5
     ))
-    
+
     reka_prawa_x = x_srodek + 2.38 + odchylenie_x
     reka_prawa_y = y_baza + 2.48
     ax.add_patch(patches.Circle((reka_prawa_x, reka_prawa_y), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
@@ -380,14 +380,14 @@ def main():
             kolor_gora = st.color_picker("Kolor górnego nieba", value="#0B1D3A")
             kolor_dol = st.color_picker("Kolor dolnego nieba", value="#1B3B6F")
 
-        # --- EASTER EGG --- 
+        # --- EASTER EGG ---
         st.subheader("Sekrety")
-        ma_gnata = st.checkbox("Daj Mikołajowi gnata (Easter Egg) 🔫", value=False)
+        ma_gnata = st.checkbox("Easter Egg 🔫", value=False)
 
     # --- SPERSONALIZOWANE ŻYCZENIA ---
     czyste_imie = imie.strip() if imie.strip() else "Przyjacielu"
     st.success(
-        f"✨ Wesołych Śtyw, **{czyste_imie}**! Niech ten świąteczny czas będzie pełen ciepła, "
+        f"✨ Wesołych Świąt, **{czyste_imie}**! Niech ten świąteczny czas będzie pełen ciepła, "
         f"słodkości jak z piernikowego domku i worka pełnego dobrych niespodzianek!"
     )
 
@@ -399,3 +399,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
