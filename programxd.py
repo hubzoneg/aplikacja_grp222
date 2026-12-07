@@ -232,7 +232,7 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y
     ))
     ax.add_patch(patches.Rectangle((wx - 0.55, wy + 2.45), 1.1, 0.22, facecolor="#E63946", edgecolor="#780000", linewidth=1))
 
-    # Definicja potencjalnych prezentów (max 5)
+    # Definicja prezentów
     prezenty = [
         {"rect": (wx - 0.55, wy + 3.05, 0.52, 0.52), "kolor_p": "#3A86FF", "kolor_w": "#FFD166", "wstazka_x": wx - 0.33},
         {"rect": (wx + 0.04, wy + 3.00, 0.48, 0.48), "kolor_p": "#FF006E", "kolor_w": "#FFFFFF", "wstazka_x": wx + 0.24},
@@ -271,7 +271,6 @@ def rysuj_glowe_brode_i_czapke(ax, dlugosc_brody, x_srodek=-2.6, y_glowy=1.00):
     )
     ax.add_patch(broda_baza)
 
-    # Skalowanie pozycji loków pionowo w zależności od długości
     wspolczynnik_y = dlugosc_brody / 2.20
     pozycje_lokow = [
         (-0.98, -0.55 * wspolczynnik_y, 0.38),
@@ -311,20 +310,15 @@ def rysuj_glowe_brode_i_czapke(ax, dlugosc_brody, x_srodek=-2.6, y_glowy=1.00):
 
 
 def rysuj_platki_sniegu(ax, liczba):
-    """Rysuje płatki śniegu: większe jako gwiazdki, mniejsze jako kropki."""
+    """Rysuje płatki śniegu."""
     rng = np.random.default_rng(ZIARNO_LOSOWE + 100)
-
     for _ in range(liczba):
         sx = rng.uniform(-9.8, 9.8)
         sy = rng.uniform(-3.5, 8.2)
         wielkosc = rng.uniform(0.04, 0.18)
-
         if wielkosc >= 0.11:
             ax.plot([sx - wielkosc, sx + wielkosc], [sy, sy], color="#FFFFFF", linewidth=1.1, alpha=0.85)
             ax.plot([sx, sx], [sy - wielkosc, sy + wielkosc], color="#FFFFFF", linewidth=1.1, alpha=0.85)
-            ukos = wielkosc * 0.7
-            ax.plot([sx - ukos, sx + ukos], [sy - ukos, sy + ukos], color="#FFFFFF", linewidth=0.9, alpha=0.75)
-            ax.plot([sx - ukos, sx + ukos], [sy + ukos, sy - ukos], color="#FFFFFF", linewidth=0.9, alpha=0.75)
         else:
             ax.add_patch(patches.Circle((sx, sy), wielkosc * 0.65, facecolor="#FFFFFF", edgecolor="none", alpha=0.8))
 
@@ -332,7 +326,6 @@ def rysuj_platki_sniegu(ax, liczba):
 def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow, liczba_prezentow, dlugosc_brody, ma_gnata):
     """Tworzy figurę matplotlib z całą zimową sceną i zwraca obiekt fig."""
     fig, ax = plt.subplots(figsize=(10, 7))
-
     ax.set_xlim(-10, 10)
     ax.set_ylim(-6, 10)
     ax.set_aspect("equal")
@@ -380,7 +373,6 @@ def main():
             kolor_gora = st.color_picker("Kolor górnego nieba", value="#0B1D3A")
             kolor_dol = st.color_picker("Kolor dolnego nieba", value="#1B3B6F")
 
-        # --- EASTER EGG ---
         st.subheader("Sekrety")
         ma_gnata = st.checkbox("Easter Egg 🔫", value=False)
 
@@ -399,5 +391,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
