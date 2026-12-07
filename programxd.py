@@ -186,7 +186,10 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y
         ],
         closed=True, facecolor=KOLOR_STROJU, edgecolor="#0E3B1E", linewidth=1.5
     ))
-    ax.add_patch(patches.Circle((x_srodek - 2.38 - odchylenie_x, y_baza + 2.38), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
+
+    reka_lewa_x = x_srodek - 2.38 - odchylenie_x
+    reka_lewa_y = y_baza + 2.38
+    ax.add_patch(patches.Circle((reka_lewa_x, reka_lewa_y), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
 
     # Prawa ręka (z perspektywy widza po prawej)
     ax.add_patch(patches.Polygon(
@@ -203,21 +206,23 @@ def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, ma_gnata, x_srodek=-2.6, y
     reka_prawa_y = y_baza + 2.48
     ax.add_patch(patches.Circle((reka_prawa_x, reka_prawa_y), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
 
-    # --- EASTER EGG: GNAT (Pistolet w prawej dłoni) ---
+    # --- EASTER EGG: GNAT (Pistolet w lewej dłoni - skierowany w lewo) ---
     if ma_gnata:
-        # Lufa pistoletu skierowana lekko w prawo/skos
+        # Lufa pistoletu skierowana w lewo/skos
         ax.add_patch(patches.Rectangle(
-            (reka_prawa_x + 0.1, reka_prawa_y - 0.1), 0.7, 0.22,
-            angle=10, facecolor="#2B2E33", edgecolor="#111314", linewidth=1
+            (reka_lewa_x - 0.8, reka_lewa_y - 0.1),
+            0.7, 0.22, angle=-10,
+            facecolor="#2B2E33", edgecolor="#111314", linewidth=1
         ))
         # Uchwyt (rękojeść)
         ax.add_patch(patches.Rectangle(
-            (reka_prawa_x, reka_prawa_y - 0.4), 0.22, 0.45,
-            angle=-15, facecolor="#1C1E21", edgecolor="#111314", linewidth=1
+            (reka_lewa_x - 0.2, reka_lewa_y - 0.4),
+            0.22, 0.45, angle=15,
+            facecolor="#1C1E21", edgecolor="#111314", linewidth=1
         ))
         # Kabłąk spustu
         ax.add_patch(patches.Circle(
-            (reka_prawa_x + 0.18, reka_prawa_y - 0.2),
+            (reka_lewa_x - 0.25, reka_lewa_y - 0.2),
             0.09, facecolor="none", edgecolor="#2B2E33", linewidth=1.5
         ))
 
