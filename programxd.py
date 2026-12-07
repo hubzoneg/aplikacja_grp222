@@ -3,12 +3,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 import numpy as np
 
-
 # --- ZMIENNE KONFIGURACYJNE ---
 KOLOR_SNIEGU = "#F4F9FF"
 KOLOR_STROJU = "#1E7F43"        # Zielony strój
 KOLOR_STROJU_CIEN = "#145A2E"
-KOLOR_CZAPKI = "#232931"        # Ciemna "czapka złodziejka" (krótka beanie z wywinięciem)
+KOLOR_CZAPKI = "#232931"        # Ciemna "czapka złodziejka"
 KOLOR_SKORY = "#FFD1B3"
 KOLOR_BRODY = "#FFFFFF"
 KOLOR_WORKA = "#C68B59"
@@ -68,13 +67,13 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
     szer_domku = 3.8
     wys_sciany = 2.5
 
-    # Główna ściana ciasteczkowego domku
+    # Główna ściana
     ax.add_patch(patches.Rectangle(
         (x_domek - szer_domku / 2, y_baza), szer_domku, wys_sciany,
         facecolor=KOLOR_PIERNIKA, edgecolor=KOLOR_PIERNIKA_CIEN, linewidth=2
     ))
 
-    # Lukrowa polewa ściekająca z dachu na ścianę (fale z małych kółek)
+    # Lukrowa polewa
     dach_y = y_baza + wys_sciany
     for fx in np.linspace(x_domek - szer_domku / 2 + 0.15, x_domek + szer_domku / 2 - 0.15, 11):
         dlugosc_lukru = 0.25 if int(abs(fx * 10)) % 2 == 0 else 0.42
@@ -87,7 +86,7 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
             facecolor=KOLOR_LUKRU, edgecolor="none"
         ))
 
-    # Dwuspadowy dach z piernika + gruba lukrowa krawędź
+    # Dach
     dach = patches.Polygon(
         [
             [x_domek - szer_domku / 2 - 0.35, dach_y - 0.05],
@@ -98,14 +97,13 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
     )
     ax.add_patch(dach)
 
-    # Lukrowy pas na krawędziach dachu
     ax.plot(
         [x_domek - szer_domku / 2 - 0.35, x_domek, x_domek + szer_domku / 2 + 0.35],
         [dach_y - 0.05, dach_y + 1.85, dach_y - 0.05],
         color=KOLOR_LUKRU, linewidth=5.5, solid_capstyle="round"
     )
 
-    # Cukierkowe "guziki" / draże na dachu w pętli
+    # Cukierki na dachu
     kolory_drazy = ["#FF4D4D", "#4CC9F0", "#FFD166", "#06D6A0"]
     for idx, (dx, dy) in enumerate([
         (-0.85, 0.65), (0.0, 1.25), (0.85, 0.65), (-0.42, 0.95), (0.42, 0.95)
@@ -115,7 +113,7 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
             facecolor=kolory_drazy[idx % len(kolory_drazy)], edgecolor=KOLOR_LUKRU, linewidth=1.2
         ))
 
-    # Drzwi z lukrową ramką i klamką
+    # Drzwi
     drzwi_x = x_domek - 0.42
     ax.add_patch(patches.Rectangle(
         (drzwi_x, y_baza), 0.84, 1.35,
@@ -123,7 +121,7 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
     ))
     ax.add_patch(patches.Circle((drzwi_x + 0.68, y_baza + 0.65), 0.08, facecolor="#FFD166"))
 
-    # Dwa okienka z białymi szprosami (krzyżykami z linii)
+    # Okna
     for ox in [x_domek - 1.25, x_domek + 0.75]:
         oy = y_baza + 1.15
         ax.add_patch(patches.Rectangle(
@@ -134,12 +132,12 @@ def rysuj_domek_z_ciastek(ax, x_domek=5.4, y_baza=-4.1):
         ax.plot([ox, ox + 0.55], [oy + 0.275, oy + 0.275], color=KOLOR_LUKRU, linewidth=1.3)
 
 
-def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
-    """Rysuje grubszego Mikołaja w zielonym stroju, z pasem i workiem prezentów."""
+def rysuj_zielony_stroj_i_worek(ax, liczba_prezentow, x_srodek=-2.6, y_baza=-4.2):
+    """Rysuje Mikołaja w zielonym stroju, z pasem i workiem oraz regulowaną liczbą prezentów."""
     szer_brzucha = 4.2 if CZY_GRUBSZY else 2.9
     wys_brzucha = 3.1 if CZY_GRUBSZY else 2.6
 
-    # Nogi / spodnie
+    # Spodnie
     ax.add_patch(patches.Rectangle((x_srodek - 1.30, y_baza + 0.35), 0.95, 1.40, facecolor=KOLOR_STROJU_CIEN, edgecolor="#0E3B1E", linewidth=1.5))
     ax.add_patch(patches.Rectangle((x_srodek + 0.35, y_baza + 0.35), 0.95, 1.40, facecolor=KOLOR_STROJU_CIEN, edgecolor="#0E3B1E", linewidth=1.5))
 
@@ -147,7 +145,7 @@ def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
     ax.add_patch(patches.Rectangle((x_srodek - 1.45, y_baza), 1.15, 0.42, facecolor="#1A202C", edgecolor="black", linewidth=1.5))
     ax.add_patch(patches.Rectangle((x_srodek + 0.30, y_baza), 1.15, 0.42, facecolor="#1A202C", edgecolor="black", linewidth=1.5))
 
-    # Brzuch / tułów + ramiona
+    # Tułów
     ax.add_patch(patches.Ellipse(
         (x_srodek, y_baza + 2.50), szer_brzucha, wys_brzucha,
         facecolor=KOLOR_STROJU, edgecolor="#0E3B1E", linewidth=2
@@ -163,10 +161,10 @@ def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
     )
     ax.add_patch(ramiona)
 
-    # Biały pionowy pas obszycia
+    # Białe obszycie
     ax.add_patch(patches.Rectangle((x_srodek - 0.17, y_baza + 1.15), 0.34, 2.85, facecolor="#F7FAFC", edgecolor="none"))
 
-    # Czarny pasek + złota klamra
+    # Pas
     szer_paska = szer_brzucha * 0.94
     ax.add_patch(patches.Rectangle(
         (x_srodek - szer_paska / 2, y_baza + 2.22), szer_paska, 0.42,
@@ -174,7 +172,7 @@ def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
     ))
     ax.add_patch(patches.Rectangle((x_srodek - 0.34, y_baza + 2.13), 0.68, 0.60, facecolor="none", edgecolor="#F6C90E", linewidth=3.0))
 
-    # Ręce w białych rękawiczkach
+    # Ręce
     odchylenie_x = 0.40 if CZY_GRUBSZY else 0.0
     ax.add_patch(patches.Polygon(
         [
@@ -198,7 +196,7 @@ def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
     ))
     ax.add_patch(patches.Circle((x_srodek + 2.38 + odchylenie_x, y_baza + 2.48), 0.34, facecolor="#FFFFFF", edgecolor="#CBD5E0", linewidth=1.5))
 
-    # --- WOREK PREZENTÓW OBOK MIKOŁAJA ---
+    # --- WOREK PREZENTÓW ---
     wx = x_srodek + 3.35
     wy = y_baza + 0.1
 
@@ -209,41 +207,57 @@ def rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.6, y_baza=-4.2):
     ))
     ax.add_patch(patches.Rectangle((wx - 0.55, wy + 2.45), 1.1, 0.22, facecolor="#E63946", edgecolor="#780000", linewidth=1))
 
-    # Wystające z worka prezenty
-    ax.add_patch(patches.Rectangle((wx - 0.55, wy + 3.05), 0.52, 0.52, facecolor="#3A86FF", edgecolor="#1D3557", linewidth=1.2))
-    ax.add_patch(patches.Rectangle((wx - 0.33, wy + 3.05), 0.08, 0.52, facecolor="#FFD166", edgecolor="none"))
+    # Definicja potencjalnych prezentów (max 5)
+    prezenty = [
+        {"rect": (wx - 0.55, wy + 3.05, 0.52, 0.52), "kolor_p": "#3A86FF", "kolor_w": "#FFD166", "wstazka_x": wx - 0.33},
+        {"rect": (wx + 0.04, wy + 3.00, 0.48, 0.48), "kolor_p": "#FF006E", "kolor_w": "#FFFFFF", "wstazka_x": wx + 0.24},
+        {"rect": (wx - 0.15, wy + 3.20, 0.40, 0.40), "kolor_p": "#06D6A0", "kolor_w": "#FFD166", "wstazka_x": wx + 0.05},
+        {"rect": (wx - 0.80, wy + 2.90, 0.45, 0.45), "kolor_p": "#FFD166", "kolor_w": "#FF4D4D", "wstazka_x": wx - 0.60},
+        {"rect": (wx + 0.50, wy + 2.85, 0.38, 0.38), "kolor_p": "#9B5DE5", "kolor_w": "#F15BB5", "wstazka_x": wx + 0.65}
+    ]
 
-    ax.add_patch(patches.Rectangle((wx + 0.04, wy + 3.00), 0.48, 0.48, facecolor="#FF006E", edgecolor="#590D22", linewidth=1.2))
-    ax.add_patch(patches.Rectangle((wx + 0.24, wy + 3.00), 0.08, 0.48, facecolor="#FFFFFF", edgecolor="none"))
+    for i in range(min(liczba_prezentow, len(prezenty))):
+        p = prezenty[i]
+        rx, ry, rw, rh = p["rect"]
+        ax.add_patch(patches.Rectangle((rx, ry), rw, rh, facecolor=p["kolor_p"], edgecolor="#1D3557", linewidth=1.2))
+        ax.add_patch(patches.Rectangle((p["wstazka_x"], ry), 0.08, rh, facecolor=p["kolor_w"], edgecolor="none"))
 
 
-def rysuj_glowe_brode_i_czapke(ax, x_srodek=-2.6, y_glowy=1.00):
-    """Rysuje pyzatą twarz, szeroką brodę oraz czapkę 'złodziejkę'."""
+def rysuj_glowe_brode_i_czapke(ax, dlugosc_brody, x_srodek=-2.6, y_glowy=1.00):
+    """Rysuje twarz, regulowaną długość brody oraz czapkę 'złodziejkę'."""
     szer_twarzy = 2.40 if CZY_GRUBSZY else 2.1
 
     ax.add_patch(patches.Ellipse((x_srodek, y_glowy), szer_twarzy, 2.00, facecolor=KOLOR_SKORY, edgecolor="#D99B78", linewidth=1.8))
-
     ax.add_patch(patches.Circle((x_srodek - 0.40, y_glowy + 0.14), 0.12, facecolor="#1A202C"))
     ax.add_patch(patches.Circle((x_srodek + 0.40, y_glowy + 0.14), 0.12, facecolor="#1A202C"))
     ax.add_patch(patches.Circle((x_srodek - 0.60, y_glowy - 0.08), 0.17, facecolor="#F4978E", edgecolor="none", alpha=0.55))
     ax.add_patch(patches.Circle((x_srodek + 0.60, y_glowy - 0.08), 0.17, facecolor="#F4978E", edgecolor="none", alpha=0.55))
     ax.add_patch(patches.Ellipse((x_srodek, y_glowy - 0.12), 0.36, 0.25, facecolor="#F4A28C", edgecolor="#C97A63", linewidth=1))
 
-    # Szeroka broda z wielokąta i kółek
+    # Dynamiczna broda zależna od parametru dlugosc_brody
+    broda_dol = y_glowy - dlugosc_brody
     broda_baza = patches.Polygon(
         [
             [x_srodek - 1.15, y_glowy - 0.25],
             [x_srodek + 1.15, y_glowy - 0.25],
-            [x_srodek, y_glowy - 2.20],
+            [x_srodek, broda_dol],
         ],
         closed=True, facecolor=KOLOR_BRODY, edgecolor="#D6E0EB", linewidth=1.5
     )
     ax.add_patch(broda_baza)
 
+    # Skalowanie pozycji loków pionowo w zależności od długości
+    wspolczynnik_y = dlugosc_brody / 2.20
     pozycje_lokow = [
-        (-0.98, -0.55, 0.38), (-0.75, -1.05, 0.40), (-0.40, -1.58, 0.40),
-        (0.0, -1.88, 0.44), (0.40, -1.58, 0.40), (0.75, -1.05, 0.40),
-        (0.98, -0.55, 0.38), (-0.26, -1.12, 0.42), (0.26, -1.12, 0.42)
+        (-0.98, -0.55 * wspolczynnik_y, 0.38),
+        (-0.75, -1.05 * wspolczynnik_y, 0.40),
+        (-0.40, -1.58 * wspolczynnik_y, 0.40),
+        (0.0, -1.88 * wspolczynnik_y, 0.44),
+        (0.40, -1.58 * wspolczynnik_y, 0.40),
+        (0.75, -1.05 * wspolczynnik_y, 0.40),
+        (0.98, -0.55 * wspolczynnik_y, 0.38),
+        (-0.26, -1.12 * wspolczynnik_y, 0.42),
+        (0.26, -1.12 * wspolczynnik_y, 0.42)
     ]
     for lx, ly, promien in pozycje_lokow:
         ax.add_patch(patches.Circle((x_srodek + lx, y_glowy + ly), promien, facecolor=KOLOR_BRODY, edgecolor="none"))
@@ -251,7 +265,7 @@ def rysuj_glowe_brode_i_czapke(ax, x_srodek=-2.6, y_glowy=1.00):
     ax.add_patch(patches.Ellipse((x_srodek - 0.35, y_glowy - 0.38), 0.72, 0.27, angle=-12, facecolor=KOLOR_BRODY, edgecolor="#CBD5E0", linewidth=1))
     ax.add_patch(patches.Ellipse((x_srodek + 0.35, y_glowy - 0.38), 0.72, 0.27, angle=12, facecolor=KOLOR_BRODY, edgecolor="#CBD5E0", linewidth=1))
 
-    # Czapka "złodziejka" (krótka beanie bez pompona, z wywinięciem)
+    # Czapka "złodziejka"
     kopula = patches.Polygon(
         [
             [x_srodek - 1.12, y_glowy + 0.46],
@@ -290,7 +304,7 @@ def rysuj_platki_sniegu(ax, liczba):
             ax.add_patch(patches.Circle((sx, sy), wielkosc * 0.65, facecolor="#FFFFFF", edgecolor="none", alpha=0.8))
 
 
-def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow):
+def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow, liczba_prezentow, dlugosc_brody):
     """Tworzy figurę matplotlib z całą zimową sceną i zwraca obiekt fig."""
     fig, ax = plt.subplots(figsize=(10, 7))
 
@@ -302,8 +316,8 @@ def zbuduj_rysunek(kolor_nieba_gora, kolor_nieba_dol, liczba_platkow):
 
     rysuj_swiateczne_tlo(ax, kolor_nieba_gora, kolor_nieba_dol)
     rysuj_domek_z_ciastek(ax, x_domek=5.6, y_baza=-4.1)
-    rysuj_zielony_stroj_i_worek(ax, x_srodek=-2.8, y_baza=-4.2)
-    rysuj_glowe_brode_i_czapke(ax, x_srodek=-2.8, y_glowy=1.00)
+    rysuj_zielony_stroj_i_worek(ax, liczba_prezentow=liczba_prezentow, x_srodek=-2.8, y_baza=-4.2)
+    rysuj_glowe_brode_i_czapke(ax, dlugosc_brody=dlugosc_brody, x_srodek=-2.8, y_glowy=1.00)
     rysuj_platki_sniegu(ax, liczba=liczba_platkow)
 
     plt.tight_layout()
@@ -318,6 +332,12 @@ def main():
     with st.sidebar:
         st.header("Personalizacja sceny")
         imie = st.text_input("Twoje imię", value="Przyjacielu")
+        
+        st.subheader("Atrybuty Mikołaja")
+        dlugosc_brody = st.slider("Długość brody", min_value=1.0, max_value=3.5, value=2.2, step=0.1)
+        liczba_prezentow = st.slider("Liczba prezentów w worku", min_value=0, max_value=5, value=2, step=1)
+        
+        st.subheader("Otoczenie")
         liczba_platkow = st.slider("Liczba płatków śniegu", min_value=0, max_value=250, value=90, step=10)
 
         motyw = st.selectbox(
@@ -343,10 +363,11 @@ def main():
     )
 
     # --- RYSUNEK MATPLOTLIB ---
-    fig = zbuduj_rysunek(kolor_gora, kolor_dol, liczba_platkow)
+    fig = zbuduj_rysunek(kolor_gora, kolor_dol, liczba_platkow, liczba_prezentow, dlugosc_brody)
     st.pyplot(fig)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     main()
+
